@@ -2,7 +2,7 @@
 export const t = {
   lang: "es",
   role: "Arquitecto técnico de software",
-  lead: "Arquitecto técnico de software en Telefónica desde 2013, con más de 15 años de experiencia en sistemas backend empresariales. Fuera de mi jornada, acepto encargos y proyectos a tiempo parcial.",
+  lead: "Arquitecto técnico de software en Telefónica desde 2013, con más de 15 años de experiencia en sistemas backend empresariales. Disponible para proyectos técnicos acotados, integraciones y automatizaciones como complemento a mi actividad principal.",
   description: "Arquitecto técnico de software disponible para encargos y proyectos a tiempo parcial.",
   cv: "", // set "/cv.pdf" and copy your PDF into public/ to show the download button
   ui: {
@@ -21,11 +21,10 @@ export const t = {
     moreGithub: "Más proyectos en GitHub",
   },
   availability: {
-    text: "Busco encargos y proyectos a tiempo parcial como complemento a mi trabajo principal.",
+    text: "Disponible para encargos y proyectos acotados, orientados a entregas concretas y bien definidas, como complemento a mi actividad principal.",
     details: [
-      { label: "Dedicación", value: "2–3 horas al día" },
       { label: "Modalidad", value: "En remoto, o presencial en Jaén" },
-      { label: "Tipo de trabajo", value: "Backend Java y Spring Boot, automatización e integración de APIs con Python, y optimización de consultas SQL en Oracle" },
+      { label: "Tipo de trabajo", value: "Backend Java y Spring Boot, optimización SQL/Oracle, automatización e integración de APIs (Python y n8n), contenedores Docker, administración de hosts y desarrollo web técnico" },
     ],
   },
   experience: [
@@ -77,10 +76,10 @@ export const t = {
   skills: [
     { label: "Java", value: "Java 17, Spring Boot, Spring Cloud Data Flow, Spring Batch, Spring Data JPA, Hibernate, Maven" },
     { label: "Arquitectura", value: "Microservicios, SOA, migración de monolitos a sistemas cloud-native" },
-    { label: "Cloud", value: "Red Hat OpenShift, Kubernetes, contenedores" },
+    { label: "Infraestructura", value: "Red Hat OpenShift, Kubernetes, Docker, administración de hosts" },
     { label: "Bases de datos", value: "Oracle, SQL, PL/SQL y optimización de consultas" },
     { label: "Integración", value: "APIs REST, servicios SOAP (JAX-WS, JAXB)" },
-    { label: "Python", value: "Automatización, procesamiento batch e integración de APIs" },
+    { label: "Automatización", value: "n8n y Python: automatización de procesos, procesamiento batch e integración de APIs" },
     { label: "Herramientas", value: "Git, Maven, Eclipse, WebLogic, Apache HTTP Server" },
     { label: "Idiomas", value: "Español nativo; inglés bueno leído y escrito, conversación básica; italiano bueno escrito y hablado" },
   ],

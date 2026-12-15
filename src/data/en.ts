@@ -2,7 +2,7 @@
 export const t = {
   lang: "en",
   role: "Software technical architect",
-  lead: "Software technical architect at Telefónica since 2013, with over 15 years of experience in enterprise backend systems. Outside my working hours, I take on part-time commissions and projects.",
+  lead: "Software technical architect at Telefónica since 2013, with over 15 years of experience in enterprise backend systems. Available for well-scoped technical projects, integrations and automations alongside my main activity.",
   description: "Software technical architect available for part-time commissions and projects.",
   cv: "", // set "/cv-en.pdf" and copy your PDF into public/ to show the download button
   ui: {
@@ -21,11 +21,10 @@ export const t = {
     moreGithub: "More projects on GitHub",
   },
   availability: {
-    text: "I'm looking for part-time commissions and projects alongside my main job.",
+    text: "Available for well-scoped commissions and projects, focused on concrete, well-defined deliverables, alongside my main activity.",
     details: [
-      { label: "Time", value: "2–3 hours a day" },
       { label: "Format", value: "Remote, or on site in Jaén (Spain)" },
-      { label: "Type of work", value: "Java and Spring Boot backend, automation and API integration with Python, and Oracle SQL query optimization" },
+      { label: "Type of work", value: "Java and Spring Boot backend, SQL/Oracle optimization, automation and API integration (Python and n8n), Docker containers, host administration and technical web development" },
     ],
   },
   experience: [
@@ -77,10 +76,10 @@ export const t = {
   skills: [
     { label: "Java", value: "Java 17, Spring Boot, Spring Cloud Data Flow, Spring Batch, Spring Data JPA, Hibernate, Maven" },
     { label: "Architecture", value: "Microservices, SOA, migration of monoliths to cloud-native systems" },
-    { label: "Cloud", value: "Red Hat OpenShift, Kubernetes, containers" },
+    { label: "Infrastructure", value: "Red Hat OpenShift, Kubernetes, Docker, host administration" },
     { label: "Databases", value: "Oracle, SQL, PL/SQL and query optimization" },
     { label: "Integration", value: "REST APIs, SOAP services (JAX-WS, JAXB)" },
-    { label: "Python", value: "Automation, batch processing and API integration" },
+    { label: "Automation", value: "n8n and Python: process automation, batch processing and API integration" },
     { label: "Tools", value: "Git, Maven, Eclipse, WebLogic, Apache HTTP Server" },
     { label: "Languages", value: "Spanish (native); English: good reading and writing, basic conversation; Italian: good written and spoken" },
   ],
