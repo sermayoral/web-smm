@@ -1,4 +1,4 @@
-// Datos que no cambian con el idioma.
+// Data shared by every language.
 export const me = {
   name: "Sergio Mayoral Martínez",
   email: "sergiomayoralmartinez@gmail.com",

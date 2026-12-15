@@ -4,4 +4,4 @@ services:
     container_name: web-smm
     restart: unless-stopped
     ports:
-      - "2999:8080"   # <- cambia el 2999 por el puerto que quieras en tu servidor
+      - "2999:8080"   # host port : container port. Change the first number to use another host port

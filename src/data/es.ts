@@ -1,10 +1,10 @@
-// Textos en español. Los de inglés están en en.ts (misma estructura).
+// Spanish texts. The English ones live in en.ts (same structure).
 export const t = {
   lang: "es",
   role: "Arquitecto técnico de software",
   lead: "Arquitecto técnico de software en Telefónica desde 2013, con más de 15 años de experiencia en sistemas backend empresariales. Fuera de mi jornada, acepto encargos y proyectos a tiempo parcial.",
   description: "Arquitecto técnico de software disponible para encargos y proyectos a tiempo parcial.",
-  cv: "", // pon "/cv.pdf" y copia tu PDF a public/ para mostrar el botón de descarga
+  cv: "", // set "/cv.pdf" and copy your PDF into public/ to show the download button
   ui: {
     skip: "Saltar al contenido",
     contactBtn: "Contactar",
