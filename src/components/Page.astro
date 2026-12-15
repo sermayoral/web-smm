@@ -1,0 +1,157 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import retrato from "../assets/retrato.jpg";
+import { me } from "../data/common";
+import { t as es } from "../data/es";
+import { t as en } from "../data/en";
+
+const { lang } = Astro.props;
+const t = lang === "en" ? en : es;
+const u = t.ui;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={t.description} />
+    <title>{me.name} · {t.role}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Idioma por defecto: el que el visitante eligió antes o, si no, el del navegador (es / en). -->
+    <script is:inline>
+      (function () {
+        try {
+          var cur = document.documentElement.lang;
+          var pref = localStorage.getItem("lang");
+          if (pref !== "es" && pref !== "en") {
+            pref = "en";
+            var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+            for (var i = 0; i < l.length; i++) {
+              var c = String(l[i]).slice(0, 2).toLowerCase();
+              if (c === "es" || c === "en") { pref = c; break; }
+            }
+          }
+          if (pref !== cur) location.replace((pref === "en" ? "/en/" : "/") + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{u.skip}</a>
+
+    <nav class="langbar" aria-label={u.langLabel}>
+      <a href="/" lang="es" hreflang="es" data-lang="es" aria-current={t.lang === "es" ? "true" : undefined}>ES</a>
+      <a href="/en/" lang="en" hreflang="en" data-lang="en" aria-current={t.lang === "en" ? "true" : undefined}>EN</a>
+    </nav>
+
+    <header class="hero">
+      <Image
+        class="portrait"
+        src={retrato}
+        alt={`${u.photoAlt} ${me.name}`}
+        widths={[160, 320, 480]}
+        sizes="(max-width: 42rem) 9rem, 15rem"
+        format="webp"
+        loading="eager"
+      />
+      <div class="hero-text">
+        <p class="role">{t.role}</p>
+        <h1>{me.name}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="actions">
+          <a class="btn" href="#contacto">{u.contactBtn}</a>
+          {t.cv && <a class="btn ghost" href={t.cv}>{u.cvBtn}</a>}
+        </p>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section aria-labelledby="disp">
+        <h2 id="disp">{u.availability}</h2>
+        <div class="body">
+          <p>{t.availability.text}</p>
+          <dl class="skills">
+            {t.availability.details.map((d) => (<><dt>{d.label}</dt><dd>{d.value}</dd></>))}
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="exp">
+        <h2 id="exp">{u.experience}</h2>
+        <div class="body">
+          <ol class="timeline">
+            {t.experience.map((e) => (
+              <li>
+                <h3>{e.title} · {e.company}</h3>
+                <p class="when">{e.when}</p>
+                <ul>{e.items.map((i) => <li>{i}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="proy">
+        <h2 id="proy">{u.projects}</h2>
+        <div class="body">
+          <ul class="plain">
+            {t.projects.map((p) => (
+              <li>
+                <strong><a href={p.url} rel="noopener">{p.name}</a></strong> <span class="when">· {p.tech}</span><br />
+                {p.text}
+              </li>
+            ))}
+          </ul>
+          <p class="note"><a href={me.github} rel="noopener">{u.moreGithub}</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="form">
+        <h2 id="form">{u.education}</h2>
+        <div class="body">
+          <ul class="plain">
+            {t.education.map((e) => (
+              <li><strong>{e.title}</strong><br />{e.where} · {e.when}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="hab">
+        <h2 id="hab">{u.skills}</h2>
+        <div class="body">
+          <dl class="skills">
+            {t.skills.map((s) => (<><dt>{s.label}</dt><dd>{s.value}</dd></>))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="contacto" aria-labelledby="cont">
+        <h2 id="cont">{u.contact}</h2>
+        <div class="body">
+          <p>{u.contactText}</p>
+          <p class="actions">
+            <a class="btn" href={`mailto:${me.email}`}>{me.email}</a>
+            <a class="btn ghost" href={me.linkedin} rel="me noopener">LinkedIn</a>
+            <a class="btn ghost" href={me.github} rel="me noopener">GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer><p>© {me.year} {me.name}</p></footer>
+
+    <script is:inline>
+      // Recuerda la elección manual de idioma / Remembers the manual language choice.
+      document.querySelectorAll("[data-lang]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>
